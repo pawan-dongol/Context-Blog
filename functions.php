@@ -26,7 +26,7 @@ function context_blog_setup() {
 	* If you're building a theme based on context-blog, use a find and replace
 	* to change 'context-blog' to the name of your theme in all the template files.
 	*/
-	load_theme_textdomain( 'context-blog' );
+	// Note: load_theme_textdomain moved to init hook to comply with WordPress 6.7.0+ requirements
 
 	// Add default posts and comments RSS feed links to head.
 	add_theme_support( 'automatic-feed-links' );
@@ -122,7 +122,17 @@ function context_blog_setup() {
 }
 add_action( 'after_setup_theme', 'context_blog_setup' );
 
-
+/**
+ * Load theme textdomain for translations.
+ * 
+ * This function loads the theme textdomain at the init hook to comply with
+ * WordPress 6.7.0+ requirements that translations should be loaded at init
+ * action or later.
+ */
+function context_blog_load_textdomain() {
+	load_theme_textdomain( 'context-blog', get_template_directory() . '/languages' );
+}
+add_action( 'init', 'context_blog_load_textdomain' );
 
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.
@@ -281,25 +291,32 @@ add_action( 'enqueue_block_assets', 'context_blog_editorscripts', 10 );
 require get_template_directory() . '/inc/custom-header.php';
 
 /**
- * Custom template tags for this theme.
+ * Load template files at init hook to prevent early translation loading.
+ * This ensures translations are loaded before template files are processed.
  */
-require get_template_directory() . '/inc/template-tags.php';
+function context_blog_load_template_files() {
+	require get_template_directory() . '/inc/template-tags.php';
+	require get_template_directory() . '/inc/template-functions.php';
+	require get_template_directory() . '/template-parts/content-core-meta.php';
+	require get_template_directory() . '/template-parts/content-core.php';
+}
+add_action( 'init', 'context_blog_load_template_files' );
+/**
+ * Load customizer files at init hook to prevent early translation loading.
+ * This ensures translations are loaded before customizer files are processed.
+ */
+function context_blog_load_customizer() {
+	require get_template_directory() . '/inc/customizer.php';
+}
+add_action( 'init', 'context_blog_load_customizer' );
 
 /**
- * Functions which enhance the theme by hooking into WordPress.
+ * Load breadcrumbs at init hook to prevent early translation loading.
  */
-require get_template_directory() . '/inc/template-functions.php';
-require get_template_directory() . '/template-parts/content-core-meta.php';
-require get_template_directory() . '/template-parts/content-core.php';
-/**
- * Customizer additions.
- */
-require get_template_directory() . '/inc/customizer.php';
-
-/**
-* Breadcrumbs
-*/
-require_once get_template_directory() . '/inc/breadcrumbs.php';
+function context_blog_load_breadcrumbs() {
+	require_once get_template_directory() . '/inc/breadcrumbs.php';
+}
+add_action( 'init', 'context_blog_load_breadcrumbs' );
 
 /**
 * upgrade to pro
