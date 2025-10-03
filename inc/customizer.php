@@ -95,11 +95,11 @@ function context_blog_customize_backend_scripts() {
 	// below get the value of string translation and used in jquery customizer-hide.js
 
 	$taxonomy_translate = array(
-		'context_blog_meta_translate'     => __( 'meta', 'context-blog' ),
-		'context_blog_date_translate'     => __( 'date', 'context-blog' ),
-		'context_blog_comment_translate'  => __( 'comment', 'context-blog' ),
-		'context_blog_category_translate' => __( 'category', 'context-blog' ),
-		'context_blog_excerpt_translate'  => __( 'excerpt', 'context-blog' ),
+		'context_blog_meta_translate'     => 'meta',
+		'context_blog_date_translate'     => 'date',
+		'context_blog_comment_translate'  => 'comment',
+		'context_blog_category_translate' => 'category',
+		'context_blog_excerpt_translate'  => 'excerpt',
 
 	);
 	wp_localize_script( 'context-blog-customizer-hide', 'taxonomy_translate', $taxonomy_translate );
